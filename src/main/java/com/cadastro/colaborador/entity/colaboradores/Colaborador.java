@@ -24,7 +24,8 @@ public abstract class Colaborador {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "matricula", length = 255)
+    @NotBlank
+    @Column(name = "matricula", length = 255, nullable = false, unique = true)
     private String matricula;
 
     @NotBlank

@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 
 public record ColaboradorComissionadoRequest(
         @NotBlank(message = "é obrigatório") String nome,
-        String matricula,
+        @NotBlank(message = "é obrigatório") String matricula,
         @NotNull(message = "é obrigatório") @PositiveOrZero(message = "não pode ser negativo") BigDecimal salario,
         @NotNull(message = "é obrigatório") @PositiveOrZero(message = "não pode ser negativo") BigDecimal valorDasVendas,
         @NotNull(message = "é obrigatório") @PositiveOrZero(message = "não pode ser negativo") BigDecimal percentualDeComissao) {

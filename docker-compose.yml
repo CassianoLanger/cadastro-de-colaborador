@@ -8,6 +8,11 @@ services:
       - gradle-cache:/root/.gradle
     environment:
       TZ: America/Sao_Paulo
+      DATABASE_URL: ${DATABASE_URL:-jdbc:postgresql://postgres:5432/${DATABASE_NAME:-colaborador}}
+      DATABASE_USERNAME: ${DATABASE_USERNAME}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+    ports:
+      - "8080:8080"
     tty: true
     stdin_open: true
     depends_on:
@@ -17,7 +22,7 @@ services:
     image: postgres:17
     container_name: postgresql
     environment:
-      POSTGRES_DB: colaborador
+      POSTGRES_DB: ${DATABASE_NAME:-colaborador}
       POSTGRES_USER: ${DATABASE_USERNAME}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       TZ: America/Sao_Paulo
